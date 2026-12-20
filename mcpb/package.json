@@ -1,0 +1,23 @@
+{
+  "name": "sketchup-mcp",
+  "version": "1.9.0",
+  "private": true,
+  "description": "SketchUp MCP server (Node.js) packaged as a Claude Desktop Extension (.mcpb)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/smoke-test.mjs && node scripts/unit-test.mjs",
+    "release": "node scripts/build.mjs && node scripts/unit-test.mjs && node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+mcpb/node_modules/
+mcpb/dist/
+
+# Cloned upstream reference repos (NEVER commit proprietary files like HuskyBIM)
+upstream/
+
+# Secrets, tokens & local environment
+.env
+.env.*
+*token*
+*.key
+*.pem
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

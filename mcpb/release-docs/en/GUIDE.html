@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SketchUp MCP – User Guide</title>
+<style>
+  :root {
+    --ink: #1f2328; --muted: #5b6168; --line: #d8d4ce; --paper: #ffffff; --soft: #f6f3ef;
+    --accent: #c51e2d; --accent-soft: #fbeceb; --ok: #2f6f3e; --ok-soft: #e8f3ea; --warn: #8a5a00; --warn-soft: #fdf3dc;
+    --code: #f1efeb;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--soft); color: var(--ink); font: 15px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 36px 40px; }
+  header.cover { border-bottom: 3px solid var(--accent); padding-bottom: 18px; margin-bottom: 24px; }
+  header.cover .kicker { color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 12px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 8px; }
+  header.cover p { margin: 0; color: var(--muted); }
+  h2 { font-size: 20px; margin: 34px 0 10px; padding-top: 6px; border-top: 1px solid var(--line); }
+  h2 .num { display: inline-block; min-width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; margin-right: 8px; }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p, li { max-width: 72ch; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code, kbd, .path { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13.5px; background: var(--code); border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; background: #fff; }
+  .menu { font-weight: 600; }
+  .box { border-radius: 10px; padding: 12px 16px; margin: 14px 0; border: 1px solid; }
+  .box.ok { background: var(--ok-soft); border-color: #bcd9c3; }
+  .box.warn { background: var(--warn-soft); border-color: #ecd49a; }
+  .box.red { background: var(--accent-soft); border-color: #efc2c0; }
+  .box strong:first-child { display: block; margin-bottom: 2px; }
+  .say { display: block; background: #fff; border: 1px dashed var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 8px 12px; margin: 8px 0; font-style: italic; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  .tablewrap { overflow-x: auto; }
+  figure { margin: 16px 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 4px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .card h4 { margin: 0 0 4px; font-size: 14.5px; }
+  .muted { color: var(--muted); }
+  footer { margin-top: 36px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 640px) { .sheet { padding: 22px 16px; } .grid2 { grid-template-columns: 1fr; } h1 { font-size: 24px; } }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    main { padding: 0; max-width: none; }
+    .sheet { border: 0; padding: 0; }
+    p, li { max-width: none; }
+    h2 { break-after: avoid; } .box, figure, .card, tr { break-inside: avoid; }
+    footer { margin-top: 18px; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<main><div class="sheet">
+
+<header class="cover">
+  <div class="kicker">User guide · Version __VERSION__</div>
+  <h1>SketchUp MCP – Let Claude work directly in SketchUp</h1>
+  <p>Ask Claude in plain language – in any language – to read your model, run quantity takeoffs, model geometry, assign materials and tags, take screenshots and export files, right in the SketchUp window you have open. <strong>No Python or Node.js installation needed.</strong></p>
+</header>
+
+<figure>
+  <svg viewBox="0 0 760 150" role="img" aria-label="Diagram: Claude Desktop, the SketchUp MCP extension, and the SU MCP Bridge plugin inside SketchUp">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6168"/></marker></defs>
+    <rect x="10" y="30" width="200" height="90" rx="12" fill="#f6f3ef" stroke="#d8d4ce"/>
+    <text x="110" y="68" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Claude Desktop</text>
+    <text x="110" y="92" text-anchor="middle" font-size="12.5" fill="#5b6168">you chat in any language</text>
+    <rect x="280" y="30" width="200" height="90" rx="12" fill="#fbeceb" stroke="#efc2c0"/>
+    <text x="380" y="62" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">SketchUp MCP</text>
+    <text x="380" y="84" text-anchor="middle" font-size="12.5" fill="#5b6168">.mcpb file installed in Claude</text>
+    <text x="380" y="102" text-anchor="middle" font-size="12.5" fill="#5b6168">(runs on the built-in Node)</text>
+    <rect x="550" y="30" width="200" height="90" rx="12" fill="#e8f3ea" stroke="#bcd9c3"/>
+    <text x="650" y="62" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">SketchUp</text>
+    <text x="650" y="84" text-anchor="middle" font-size="12.5" fill="#5b6168">+ SU MCP Bridge plugin</text>
+    <text x="650" y="102" text-anchor="middle" font-size="12.5" fill="#5b6168">(starts with SketchUp)</text>
+    <line x1="212" y1="75" x2="276" y2="75" stroke="#5b6168" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="482" y1="75" x2="546" y2="75" stroke="#5b6168" stroke-width="2" marker-end="url(#a)"/>
+    <text x="514" y="66" text-anchor="middle" font-size="11" fill="#5b6168">127.0.0.1</text>
+    <text x="514" y="96" text-anchor="middle" font-size="11" fill="#5b6168">port 9876</text>
+  </svg>
+  <figcaption>Two parts to install: the extension for Claude (step 1) and the plugin for SketchUp (step 2). The connection never leaves your computer.</figcaption>
+</figure>
+
+<h2><span class="num">0</span>What you need</h2>
+<ul>
+  <li><strong>Windows 10/11</strong> and a recent <strong>Claude Desktop</strong> (download at <span class="path">claude.ai/download</span>), signed in to your Claude account.</li>
+  <li><strong>SketchUp</strong> 2017 or later (tested in real projects on <strong>SketchUp 2021 and 2023</strong>). Each SketchUp version must have been <em>opened at least once</em> before you install the plugin.</li>
+  <li><strong>Unzip</strong> the zip file you downloaded (right-click → <span class="menu">Extract All</span>). The extracted folder contains <span class="path">01_CLAUDE_EXTENSION\sketchup-mcp-__VERSION__.mcpb</span> and <span class="path">02_SKETCHUP_PLUGIN_BACKUP\su_mcp.rbz</span>.</li>
+</ul>
+<div class="box warn"><strong>Project data</strong>When you ask a question, Claude reads model information (object names, quantities, screenshots…) and sends it to Anthropic's Claude service for processing. Follow your firm's and your client's rules for confidential projects; while testing, work on a <strong>copy</strong> of the project file.</div>
+
+<h2><span class="num">1</span>Install the extension in Claude Desktop</h2>
+<ol>
+  <li>Open Claude Desktop → click your name/avatar → <span class="menu">Settings</span> (or <kbd>Ctrl</kbd>+<kbd>,</kbd>) → <span class="menu">Extensions</span>.</li>
+  <li>Drag and drop <span class="path">sketchup-mcp-__VERSION__.mcpb</span> into the Extensions window, <em>or</em> click <span class="menu">Advanced settings → Install Extension…</span> and pick the file.</li>
+  <li>Review the <strong>SketchUp MCP</strong> extension details → click <span class="menu">Install</span>. Claude may warn that the extension is <em>unsigned</em>: this build is not code-signed, so only install a file you got from the project's official release, then click Install. The extension is enabled automatically after installation.</li>
+</ol>
+<div class="box ok"><strong>Tip</strong>The Microsoft Store version of Claude does <em>not</em> open a .mcpb file on double-click – install it through Settings as above. If you cannot see Extensions or the Install Extension button, your organization may have disabled this feature: contact your administrator. The extension's <span class="menu">Configure</span> page has a per-command <em>Timeout</em> (default 120 seconds) and the <em>port</em> (default 9876 – do not change it unless you are told to, because it must be changed in SketchUp at the same time).</div>
+
+<h2><span class="num">2</span>Install the SU MCP Bridge plugin in SketchUp</h2>
+<h3>Quick way – let Claude install it</h3>
+<ol>
+  <li>Start a new chat in Claude Desktop and type:<span class="say">Install SU MCP Bridge in SketchUp</span></li>
+  <li>Claude asks for permission to use the <code>install_sketchup_bridge</code> tool → click <span class="menu">Allow</span>. The result lists the SketchUp versions found on your computer (e.g. 2023: <code>installed</code>).</li>
+  <li><strong>Fully quit SketchUp and reopen it.</strong></li>
+  <li>Check: in SketchUp go to <span class="menu">Extensions → SU MCP Bridge → Status</span>; it must show <em>“RUNNING on 127.0.0.1:9876”</em>.</li>
+</ol>
+<h3>Backup way – install manually</h3>
+<p>SketchUp → <span class="menu">Extensions → Extension Manager</span> (SketchUp 2017–2020: <span class="menu">Window → Extension Manager</span>) → <span class="menu">Install Extension</span> → select <span class="path">02_SKETCHUP_PLUGIN_BACKUP\su_mcp.rbz</span> → confirm → restart SketchUp.</p>
+<div class="box warn"><strong>If the plugin does not run / SketchUp says the extension is unverified</strong>This plugin is not digitally signed. In Extension Manager → the gear icon (Extension Loading Policy), choose <em>Approve Unidentified Extensions</em> or <em>Unrestricted</em> (not <em>Identified Extensions Only</em>) – as allowed by your IT policy.</div>
+
+<h2><span class="num">3</span>First try (read-only, safe)</h2>
+<p>Open a <strong>copy</strong> of a project file in SketchUp, then ask Claude, one at a time:</p>
+<span class="say">Ping SketchUp</span>
+<span class="say">What is in this model? Summarize the tags, materials and components.</span>
+<span class="say">Take an iso screenshot so I can see it.</span>
+<p><code>ping</code> tells you <strong>which model</strong> Claude is controlling and the plugin version; if there is a <code>warning</code> line, the plugin is outdated – see section 9.</p>
+
+<h2><span class="num">4</span>Working safely</h2>
+<ul>
+  <li><strong>Save a copy</strong> before every working session with Claude.</li>
+  <li>Every change Claude makes to the model is <strong>one Undo step</strong> (<kbd>Ctrl</kbd>+<kbd>Z</kbd>), named <em>“MCP: …”</em> in the Edit menu.</li>
+  <li>Keep Claude in <strong>ask-for-permission</strong> mode. Do not choose <em>“Always allow”</em> for: <code>run_ruby</code>, <code>delete_entities</code>, <code>undo</code>, <code>save_model</code>, <code>open_model</code>, <code>new_model</code>, <code>export_file</code>, <code>export_png</code>, <code>export_for_render</code>, <code>interior_takeoff</code>, <code>purge_unused</code>, <code>create_scenes</code> (they write files; an existing file is replaced only when Claude calls the tool with <code>overwrite=true</code>, so read the request before you allow it).</li>
+  <li><code>run_ruby</code> runs any Ruby code inside SketchUp. If you cannot read and understand the code Claude proposes, deny it and ask Claude to use the built-in tools instead.</li>
+  <li>Claude only controls the <strong>first SketchUp window you open</strong> (the one holding port 9876). A second window you open is not connected.</li>
+  <li>A takeoff on a large model or a heavy <code>run_ruby</code> command can freeze SketchUp for seconds to minutes – please wait. If it stays frozen for too long after a <code>run_ruby</code> command (possibly an infinite loop), close SketchUp with Task Manager; unsaved changes will be lost.</li>
+  <li>The connection only listens on your own computer (<code>127.0.0.1</code>); other machines on the network cannot reach it. Every command carries an access token that only your user account can read, so other accounts on the same computer cannot send commands either.</li>
+  <li>You can turn <code>run_ruby</code> off: in Claude, <span class="menu">Settings → Extensions → SketchUp MCP → Allow run_ruby</span>; in SketchUp, <span class="menu">Extensions → SU MCP Bridge → Allow Ruby code (run_ruby)</span>. Do it when you open models from people you do not know.</li>
+</ul>
+
+<h2><span class="num">5</span>Tags &amp; interior quantity takeoff</h2>
+<p>Claude tags what it models the way a finish schedule does: <strong>one tag = one specification = one line of the bill of quantities</strong>, named <code>CODE-NN description</code>, e.g. <code>FL-01 Engineered oak floor 12mm</code>, <code>WL-02 Walnut veneer panel</code>, <code>CL-01 Gypsum flat ceiling, white paint</code>. The same spec keeps the same tag everywhere; a different spec gets the next number. Each tag goes into a folder for its category (SketchUp 2021 and later) and gets a category color, so <span class="menu">Tags panel → Color by tag</span> (SketchUp 2020+) shows at a glance what is what. If your model already uses your firm's own tag scheme, Claude follows it.</p>
+<div class="tablewrap"><table>
+  <tr><th>Code</th><th>Category</th><th>Takeoff unit</th></tr>
+  <tr><td><code>FL</code></td><td>Floor finishes</td><td>area m² (sloped parts at their real area)</td></tr>
+  <tr><td><code>SK</code></td><td>Skirting</td><td>length m</td></tr>
+  <tr><td><code>WL</code></td><td>Wall finishes (paint, cladding, wallpaper)</td><td>one-side area m²</td></tr>
+  <tr><td><code>PA</code></td><td>Partitions</td><td>one-side area m²</td></tr>
+  <tr><td><code>CL</code></td><td>Ceilings</td><td>area m² (sloped parts at their real area)</td></tr>
+  <tr><td><code>CO</code></td><td>Cornices and trims</td><td>length m</td></tr>
+  <tr><td><code>DR</code></td><td>Doors</td><td>count</td></tr>
+  <tr><td><code>WN</code></td><td>Windows</td><td>count</td></tr>
+  <tr><td><code>GL</code></td><td>Glass partitions</td><td>one-side area m²</td></tr>
+  <tr><td><code>JN</code></td><td>Built-in joinery (kitchen, wardrobe, TV unit)</td><td>count</td></tr>
+  <tr><td><code>FN</code></td><td>Loose furniture</td><td>count</td></tr>
+  <tr><td><code>LT</code></td><td>Lighting</td><td>count</td></tr>
+  <tr><td><code>SN</code></td><td>Sanitary ware</td><td>count</td></tr>
+  <tr><td><code>EQ</code></td><td>Equipment and appliances</td><td>count</td></tr>
+  <tr><td><code>CU</code></td><td>Curtains and blinds</td><td>width x height m²</td></tr>
+  <tr><td><code>DE</code></td><td>Decor and accessories</td><td>count</td></tr>
+  <tr><td><code>EX</code></td><td>Existing structure (columns, beams)</td><td>volume m³</td></tr>
+  <tr><td><code>RF</code></td><td>Reference (CAD import, guides)</td><td>not measured</td></tr>
+</table></div>
+<span class="say">Set up the tags for this finish schedule: engineered oak floor 12 mm, 600x600 porcelain tile, white matt paint, flat gypsum ceiling, 80 mm oak skirting.</span>
+<span class="say">Model the living room floor, walls and ceiling as separate finish groups, with the right tags.</span>
+<span class="say">Make an interior bill of quantities by room and save it to D:/BOQ/takeoff.csv.</span>
+<div class="box ok"><strong>How the quantities are measured</strong>On the real surfaces of the model. <em>Floors</em>: the surfaces looking up, plus the vertical parts between them (the risers of a stair, the front of a platform up to 400 mm high). <em>Ceilings</em>: the undersides, plus the drops of a stepped ceiling and the sides of a box bulkhead that look into the room; sloped parts at their real area. <em>Wall finishes</em>: one side of each wall panel, plus its returns and reveals (the sides of a niche, a panel turned into an opening, heads and sills); partitions and glass: one side. A whole room or corridor drawn as one box (anything thicker than 600 mm) is listed as a warning instead. <em>Skirting and cornices</em>: the real length of each run, also with returns, made with Follow Me around the room, or running up a stair. Curtains: width × height. Doors, furniture, lights and fittings: number of pieces.<br>Each area line shows its workings: <em>gross − openings deducted = main surface, + vertical parts or reveals = quantity</em>. Say “use the Vietnamese rules” to leave openings under 0.25 m² in (not deducted) and get three decimals, or give your own threshold; say “without the vertical parts and reveals” for the flat figures only. Read the warnings: geometry in no tagged object is in no line of the bill, objects on <strong>hidden tags</strong> are not measured unless you say “include the hidden objects”, a finish drawn twice in the same place is counted twice, and a door standing in a wall that is not cut is not deducted. The last line of the bill says the quantities were measured by software: check them against the drawings. If Excel puts everything in one column, ask for the <em>semicolon</em> CSV format.</div>
+<div class="box warn"><strong>Known limits</strong>The takeoff measures what is drawn; check the quantities against the drawings before you use them. Openings are found from the outline of a piece: a patch at the edge of a wall, or two projections on one side, can be read as an opening. The side of a box bulkhead or the front of a platform counts when nothing lies within 50 mm in front of it and the space in front is over a floor; the edge of a floor layer up to 100 mm thick (a thick finish, a low platform) counts only over a finished floor (tag code FL). At most 4000 sides are tested per takeoff, and the result says how many were skipped. A curved or segmented wall drawn as a solid is measured approximately (the row says so). Rooms with the same name are added together.</div>
+<h3>Quantities by room</h3>
+<p>Put the objects of each room in a group named after the room <strong>without a tag</strong> (Claude does it with <code>make_group</code>), for example <code>Living room</code>; a group inside another one gives <code>Level 2 / Bedroom 1</code>. Ask for the bill of quantities <em>by room</em>: every line is split per room, and the CSV file has one column per room next to the total. Objects outside any room group take the room from their name <code>CODE-NN room - location</code> (for example <code>FL-01 Kitchen - floor</code>), otherwise they are listed under <em>(no room)</em>.</p>
+<span class="say">Group the living room objects into a room named "Living room", then make the bill of quantities by room.</span>
+
+<h2><span class="num">6</span>Rooms, checks and documentation scenes</h2>
+<h3>A finished room in one step</h3>
+<p>Give Claude the outline of a room (the bare inner face of its walls), its height and its finishes. <code>create_room</code> builds the floor finish, one wall-finish panel per wall with the doors and windows cut through, the ceiling board, the skirting (interrupted at doors) and the door leaves and glass panes, each tagged and named <code>CODE-NN room - location</code>, inside a room group: ready for the bill of quantities by room. Edges are numbered from 1 in the order of the points (edge 1 runs from point 1 to point 2). A feature wall can take another finish, an open side can be left without a wall, and an opening can have a reveal depth (its jambs, head and sill are then lined with the wall finish and measured with it). Angled and L-shaped rooms work too.</p>
+<span class="say">Create the living room from the points (0,0), (5000,0), (5000,4000), (0,4000), 2800 mm high: floor FL-01, walls WL-01 with a walnut feature wall WL-02 on edge 3, ceiling CL-01, skirting SK-01, a 900x2100 door DR-01 on edge 1 at 500 mm and a 1500x1200 window WN-01 on edge 3 at 1000 mm, sill 900 mm.</span>
+<h3>Model health check</h3>
+<p><code>check_model</code> lists what makes a model hard to measure or slow, without changing anything: geometry outside groups or without a tag, raw faces carrying tags, inside-out solids, stacked duplicate copies (they double the quantities), loose and tiny edges, unused components, materials and tags, heavy textures and components, hidden objects, and tags without a standard code. <code>purge_unused</code> removes the unused components, materials and tags, but keeps the empty standard tags made with <code>setup_tags</code>.</p>
+<span class="say">Check this model for problems before the takeoff.</span>
+<h3>Design checks</h3>
+<p><code>check_design</code> checks the clear ceiling height of each room (and under bulkheads), the overall size of the doors, furniture that runs into walls, tight passages, furniture in a door's swing zone (sliding doors are skipped) and the kitchen work triangle. It changes nothing. The limits are common reference values, <strong>not a building-code check</strong>: give Claude the rules of your project.</p>
+<span class="say">Run the design checks with a minimum ceiling height of 2600 mm and doors at least 800 mm wide.</span>
+<h3>Documentation scenes</h3>
+<p><code>create_scenes</code> makes, from the rooms and the tags: a furniture plan (cut 1200 mm above the finished floor, ceilings hidden), a reflected ceiling plan (seen from above in X-ray so it keeps the plan's orientation, with the walls and openings for reference), a floor finish plan, four elevations per room (A looks towards +Y, the green axis; B +X, the red axis; C −Y; D −X) and an eye-level view per room. With levels (groups that hold rooms), the plans are made per level. Running it again replaces the scenes it made for the same kinds and rooms; your own scenes are never touched.</p>
+<ul>
+  <li>The section planes go on a hidden tag of their own (<em>Section planes</em>): they still cut, but do not clutter your views.</li>
+  <li>The ceiling plan gets a style of its own (your current display settings with X-ray), because a scene shows its style's saved settings.</li>
+  <li>Your view, style and tag visibility are left as they were. The scene names follow the language of the room names, or any names you give.</li>
+</ul>
+<span class="say">Make the documentation scenes for all rooms.</span>
+
+<h2><span class="num">7</span>Furniture and rendering</h2>
+<h3>A room furnished in one step</h3>
+<p>You do not need to be a designer. Tell Claude what the room is, how big it is and where the door and the windows are; <code>furnish_room</code> chooses the furniture, sizes it and places it by layout rules: the bed head on a wall without a door where one fits, the sofa facing the TV wall, a metre kept free in front of each door, nothing tall in front of a window, a passage in front of wardrobes and kitchen units, curtains at the windows, something on the walls. Rooms: living room, dining room, kitchen, bedroom, master bedroom, bathroom, study. Styles: <em>modern warm</em>, <em>Scandinavian</em>, <em>Japandi</em>, <em>dark luxury</em>, <em>Indochine</em>.</p>
+<p>Claude first shows you the plan: the pieces, what it assumed (bed size, number of seats, ceiling height) and what did not fit. Change anything in plain words, then let it build. The rooms must be rectangles; for an L-shaped room, do each rectangular part on its own.</p>
+<span class="say">I am not an architect. I have a bedroom 4 m by 3.6 m, the door is at the left end of the bottom wall and there is a 2 m window on the opposite wall. Propose the furniture in a warm modern style.</span>
+<span class="say">Good, but use a 1.6 m bed and the Japandi style. Build it and show me a picture.</span>
+<span class="say">Furnish the kitchen 4.5 by 4.2 m with an island, then check the passages.</span>
+<div class="box warn"><strong>What it does not do</strong>It places furniture by general rules; it does not know your habits, your plumbing points or your budget. Sanitary ware is placed for the layout only: check it against the drain and water points. Read the assumptions, look at the pictures, and ask for changes.</div>
+<h3>Detailed furniture</h3>
+<p><code>insert_furniture</code> builds a piece from smooth meshes to the size you give: <code>sofa_track_arm</code> (seat and back cushions, two scatter pillows), <code>swivel_lounge_chair</code>, <code>round_glass_coffee_table</code>, <code>potted_tree_ficus</code> (about 360 leaves, all copies of one leaf component) and <code>pillow</code>; and the furniture of a home: <code>bed</code>, <code>nightstand</code>, <code>wardrobe</code>, <code>dining_table</code>, <code>dining_chair</code>, <code>bar_stool</code>, <code>kitchen_run</code> (base and wall units, worktop, sink, hob, hood, fridge), <code>kitchen_island</code>, <code>tv_unit</code>, <code>rug</code>, <code>floor_lamp</code>, <code>pendant_lamp</code>, <code>toilet</code>, <code>vanity</code>, <code>shower</code>, <code>desk</code>, <code>curtain</code>, <code>wall_art</code>. Each piece is one group with the tag you give, so the bill of quantities counts it as one item. Give the material of each part (fabric, metal, glass, pot, leaf…) or let Claude create default ones.</p>
+<span class="say">Insert a 2400 mm sofa tagged FN-01 against the north wall of the living room, with a round glass coffee table in front of it and a ficus in the corner.</span>
+<h3>Furniture as 2D symbols for a CAD plan</h3>
+<p><code>plan_symbols</code> turns the furniture of the model into CAD blocks: one symbol for each kind of piece and one insert for each piece, with its point, its rotation and whether it is mirrored. A symbol is the real top view of the piece: its outline (not a bounding box), the edges you see from above, and for a piece higher than the plan cut (1200 mm unless you say otherwise) the cut lines on a layer of their own. The result is a DXF file, or a JSON file that AutoCAD MCP turns into blocks.</p>
+<ul>
+  <li>It only reads the model: nothing is changed, so you can run it on a model somebody else built.</li>
+  <li>It needs no tags and no names. A piece is the first group or component, going down from the top, that has an item tag (FN, JN, SN, EQ, DE), that you name, or that has the size of a piece of furniture and does not hold several pieces. A chair made of groups named after materials is one piece.</li>
+  <li>The same component is one symbol; so is the same shape in separate groups, also turned or mirrored.</li>
+  <li>Pieces without a name or a tag are listed, so you can name them. What was passed over (ceilings, floors, walls, hidden things) is listed too.</li>
+</ul>
+<span class="say">List the pieces of furniture you find in this model. Do not change anything.</span>
+<span class="say">Export the furniture as plan symbols to D:/Export/furniture.dxf, cut at 1200 mm.</span>
+<span class="say">The meeting chairs came out as four pieces each: take the pieces one level higher and export again.</span>
+<div class="box warn"><strong>Look at the list first</strong>On a model without tags the pieces are found by size and by how the groups are nested. Ask for the list first, check a few pieces, and say what to change (the level of the floor, the largest size of a piece, names to leave out) before you export.</div>
+<h3>Rendering in Blender</h3>
+<p><code>export_for_render</code> writes into a folder an OBJ with its materials and textures (in metres; the materials that faces inherit from their group are kept, the model itself is not changed), <code>&lt;name&gt;_cameras.json</code> (one camera per scene), <code>&lt;name&gt;_lights.json</code> (the light fittings tagged LT) and <code>&lt;name&gt;_blender.py</code>. Run <span class="path">blender -b -P "&lt;folder&gt;\&lt;name&gt;_blender.py"</span> to get a .blend with the cameras, a soft light under each fitting and Cycles settings, then adjust the materials and lights and render. Blender reads OBJ but not the ASCII FBX that SketchUp writes.</p>
+<span class="say">Export the model for rendering to D:/Render/Showroom with the cameras of all scenes.</span>
+
+<h2><span class="num">8</span>Example prompts</h2>
+<div class="grid2">
+  <div class="card"><h4>Read &amp; summarize</h4>“List the components and their counts, sorted from most to least.”<br>“Count the D1 doors and the windows in the model.”</div>
+  <div class="card"><h4>Quantity takeoff</h4>“Make an interior bill of quantities by tag.” <span class="muted">(floors and ceilings in m², walls in m² of one side, skirting in m, items by count – see section 5)</span><br>“Only the current selection, and save it to D:/BOQ/room.csv.”</div>
+  <div class="card"><h4>Modelling</h4>“Create a 120 mm thick slab from the points (0,0), (6000,0), (6000,4000), (0,4000).”<br>“Move the selected objects up 300 mm.”</div>
+  <div class="card"><h4>Materials &amp; tags</h4>“Assign the tag Walls to the selected objects.”<br>“Change the selected material to Tile 600x600 with color #D9D3C9.”</div>
+  <div class="card"><h4>Export &amp; views</h4>“Take a top-view screenshot so I can check.” <span class="muted">(your own view is kept)</span><br>“Export a 1920x1080 iso PNG to the Desktop, named perspective.png.”</div>
+  <div class="card"><h4>Rooms</h4>“Create the bedroom from these points, 2700 mm high, with oak floor FL-01, white paint WL-01, ceiling CL-01, skirting SK-01 and a 800x2100 door on edge 2; leave edge 4 open.”</div>
+  <div class="card"><h4>Checks &amp; scenes</h4>“Check this model for problems.”<br>“Run the design checks.”<br>“Make the documentation scenes for the kitchen.”</div>
+  <div class="card"><h4>Tips</h4>State the units (mm). After each step, ask Claude to “take a screenshot to check”. If something is wrong, say “undo the last step”.</div>
+</div>
+<p class="muted">See the full list in <span class="path">SAMPLE_PROMPTS_EN.txt</span>.</p>
+
+<h2><span class="num">9</span>Troubleshooting</h2>
+<div class="tablewrap"><table>
+  <tr><th>Message (verbatim)</th><th>Cause</th><th>What to do</th></tr>
+  <tr><td><code>Cannot connect to SketchUp at 127.0.0.1:9876</code></td><td>SketchUp is not open, or the plugin is not installed or is stopped.</td><td>Open SketchUp; check <span class="menu">Extensions → SU MCP Bridge → Status</span>; if that menu is missing, repeat step 2.</td></tr>
+  <tr><td><code>SketchUp did not respond within 120s … MAY HAVE ALREADY RUN</code></td><td>A model-editing command is taking a long time (large model) – it may <strong>already have finished</strong>.</td><td><strong>Do not ask Claude to redo it right away.</strong> Check the model; if something was duplicated, press <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Increase the Timeout in <span class="menu">Configure</span>.</td></tr>
+  <tr><td><code>SketchUp did not respond within 120s … This command does not modify the model and can be retried</code></td><td>A read command (e.g. a takeoff on a large model) has not finished yet.</td><td>Increase the Timeout in <span class="menu">Configure</span> <em>first</em>, wait until SketchUp is no longer busy, then ask again.</td></tr>
+  <tr><td><code>Unsupported command</code>, or <code>ping</code> shows a <code>warning</code> line</td><td>The plugin in SketchUp is older than the Claude extension.</td><td>Type “Install SU MCP Bridge in SketchUp”, then fully quit and reopen SketchUp.</td></tr>
+  <tr><td>Status shows <code>Port 9876 is used by another SketchUp window</code></td><td>Two SketchUp windows are open.</td><td>Close the other window, then click <span class="menu">Extensions → SU MCP Bridge → Start server</span>.</td></tr>
+  <tr><td>Status shows <code>Windows does not allow port 9876</code></td><td>The port is in a range reserved by Windows/Hyper-V.</td><td><span class="menu">Extensions → SU MCP Bridge → Change port...</span>, fully quit and reopen SketchUp, then set the same port in Claude: <span class="menu">Settings → Extensions → SketchUp MCP → Configure</span>.</td></tr>
+  <tr><td><code>run_ruby must not call exit/abort</code></td><td>Claude's Ruby code called <code>exit</code>.</td><td>The changes were rolled back. Ask Claude to rewrite the code without <code>exit</code>.</td></tr>
+  <tr><td>Claude does not see the SketchUp tools</td><td>The extension is disabled.</td><td>Claude → <span class="menu">Settings → Extensions → SketchUp MCP</span> → enable it; start a new chat.</td></tr>
+  <tr><td>Every SketchUp tool appears twice</td><td>Another SketchUp MCP server (for example an older <code>"sketchup"</code> Python setup) is still configured in <span class="path">claude_desktop_config.json</span>.</td><td>Remove that entry (Settings → Developer → Edit Config), then restart Claude.</td></tr>
+  <tr><td><code>SketchUp could not write … the file may be open or locked in another program</code></td><td>The image or export file is open elsewhere (for example attached in AutoCAD) or read-only.</td><td>Close it there, or ask for another file name.</td></tr>
+</table></div>
+
+<h2><span class="num">10</span>Update &amp; uninstall</h2>
+<ul>
+  <li><strong>Update:</strong> install the new .mcpb file over the old one (your settings are kept), then type “Install SU MCP Bridge in SketchUp” and restart SketchUp. Always update <em>both</em> parts, then type “Ping SketchUp” – if there is no <code>warning</code> line, you are done.</li>
+  <li><strong>Uninstall:</strong> Claude → <span class="menu">Settings → Extensions → SketchUp MCP → Uninstall</span>. In SketchUp: Extension Manager → SU MCP Bridge → Uninstall (or delete <span class="path">su_mcp.rb</span> and the <span class="path">su_mcp</span> folder in <span class="path">%APPDATA%\SketchUp\SketchUp 20xx\SketchUp\Plugins</span>).</li>
+</ul>
+
+<h2><span class="num">11</span>Report a problem / feedback</h2>
+<p>Open an issue on the project GitHub repository and include:</p>
+<ol>
+  <li>The result of “Ping SketchUp” (SketchUp, plugin and extension versions).</li>
+  <li>The log file: SketchUp → <span class="menu">Extensions → SU MCP Bridge → Open log file</span> (it records command names, times and errors – no geometry or code – but error messages may contain file or object names: review it and remove anything confidential before posting).</li>
+  <li>A screenshot of the error message and the prompt you gave Claude.</li>
+</ol>
+
+<footer>SketchUp MCP __VERSION__ · Released __DATE__</footer>
+</div></main>
+</body>
+</html>

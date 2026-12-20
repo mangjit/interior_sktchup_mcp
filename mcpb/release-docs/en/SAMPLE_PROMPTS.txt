@@ -1,0 +1,126 @@
+SKETCHUP MCP - SAMPLE PROMPTS (copy into a Claude Desktop chat)
+================================================================
+ABOUT THESE PROMPTS: the wording does NOT have to be exact. Claude understands natural language in any
+language (English, Vietnamese, ...), so rephrase freely or mix languages. Only these need to be precise:
+  - numbers and units (say mm; areas in m2, volumes in m3, angles in degrees),
+  - object names (tags, materials, components) exactly as they are spelled in the model,
+  - file paths (e.g. D:/Export/perspective.png),
+  - your intent for risky actions (delete, save/overwrite, run_ruby): say clearly what may and may not change.
+Tip: select the objects in SketchUp first, then say "the selected ..." (e.g. "move the selected objects up 300 mm").
+
+General tips: state the units (mm); after each edit, ask Claude to "take a screenshot to check";
+if something is wrong, say "undo the last step".
+
+CONNECTION CHECK
+- Ping SketchUp
+- Install SU MCP Bridge in SketchUp             (first time, or when ping says the plugin is outdated)
+  -> Then fully quit and reopen SketchUp: Extensions > SU MCP Bridge > Status must show "RUNNING on 127.0.0.1:9876".
+
+READ & STATISTICS (safe, does not modify the model)
+- What is in this model? Summarize the tags, materials and components.
+- List the components and their counts, sorted from most to least.
+- Count the D1 doors, the W1 windows and the chairs in the model.
+- What are the objects I have selected, and how big is their bounding box in mm?
+- Which tags are hidden? Which materials have a texture?
+
+TAGS & INTERIOR QUANTITY TAKEOFF (tag standard "CODE-NN description": FL floor, SK skirting, WL wall finish,
+PA partition, CL ceiling, CO cornice, DR door, WN window, GL glass, JN built-in joinery, FN furniture, LT lighting,
+SN sanitary, EQ equipment, CU curtain, DE decor, EX existing structure, RF reference)
+- Set up the tags for this finish schedule: engineered oak floor 12 mm, 600x600 porcelain tile, white matt paint,
+  walnut veneer wall panel, flat gypsum ceiling, stepped gypsum ceiling, 80 mm oak skirting, LED downlight.
+  (Claude creates FL-01, FL-02, WL-01, WL-02, CL-01, CL-02, SK-01, LT-01 in their folders, with category colors)
+- Model the floor, walls and ceiling of the living room (6000 x 4500 mm, ceiling height 2800 mm) as separate
+  finish groups with the right tags. Add skirting on every wall.
+- Check the tags: list the objects that are still Untagged and tag them.
+- Make an interior bill of quantities by tag.
+  (floors and ceilings in m2 - sloped parts at their real area, walls/partitions/glass in m2 of one side, skirting and cornices in m,
+   curtains in m2 width x height, doors/furniture/lights by count; read the warnings)
+- Only for the selected objects (one room), and save it to D:/BOQ/living-room.csv.
+  (if Excel shows everything in one column: "use the semicolon CSV format")
+- Count LT-05 LED strip by length instead of by piece.   (Claude passes measures {"LT-05": "length"})
+- Group the living room objects into a room named "Living room" (a named group WITHOUT a tag).
+- Make the bill of quantities by room and save it to D:/BOQ/takeoff.csv.   (one CSV column per room)
+- Include the hidden objects too.   (objects on hidden tags are only listed in the warnings by default)
+- Make the bill with the Vietnamese measuring rules.   (rules "vn": openings under 0.25 m2 are not deducted, 3 decimals)
+- Do not deduct openings smaller than 0.5 m2, and show the pieces behind every line.   (min_deduction_m2, detail)
+- Give me the flat figures only, without the vertical parts and reveals.   (surfaces "main")
+  (every area line shows: gross - openings deducted = main surface, + vertical parts or reveals = quantity;
+   floors include risers and platform fronts, ceilings the drops of stepped ceilings, wall finishes their reveals)
+
+ROOMS, CHECKS & DOCUMENTATION SCENES
+- Create the living room from the points (0,0), (5000,0), (5000,4000), (0,4000), 2800 mm high: floor FL-01,
+  walls WL-01 with a walnut feature wall WL-02 on edge 3, ceiling CL-01, skirting SK-01,
+  a 900 x 2100 door DR-01 on edge 1 at 500 mm, a 1500 x 1200 window WN-01 on edge 3 at 1000 mm, sill 900 mm.
+  The walls are 200 mm thick: line the reveals of both openings.   (reveal 200: jambs, head and sill in the wall finish)
+  (the outline is the bare inner face of the walls; edge 1 runs from point 1 to point 2; every part is tagged
+   and named, inside a room group, ready for the bill of quantities by room)
+- Create the hall from the points (5000,0), (8000,0), (8000,4000), (5000,4000), 2800 mm high, floor FL-01, walls WL-01,
+  and leave edge 4 open (no wall finish, no skirting: it opens to the living room).
+- Check this model for problems before the takeoff.        (check_model changes nothing)
+- Remove the unused components, materials and tags.        (purge_unused keeps the empty standard tags)
+- Run the design checks.   (ceiling heights, doors, furniture into walls, passages, door swing zones, kitchen triangle)
+- Run the design checks with a minimum ceiling height of 2600 mm and doors at least 800 mm wide.
+  (the default limits are common reference values, not a building code: give the rules of your project)
+- Make the documentation scenes for all rooms.
+  (furniture plan, reflected ceiling plan, floor finish plan, 4 elevations and a view per room; run it again to update:
+   it replaces the scenes it made for the same kinds and rooms, never your own scenes)
+- Make only the elevations of the Kitchen, with the scene names in German.
+
+QUANTITY TAKEOFF (raw totals)
+- Run a quantity takeoff by material, only for the selected objects.
+  -> Note: face_area_m2 of quantity_takeoff is the total area of ALL faces (a solid includes its top, bottom and
+     side faces). For floor/wall/ceiling quantities use the interior bill of quantities above.
+
+MODELLING
+- Create a 2000 x 1000 x 750 mm box at the origin, named "Box table", material "Oak" with color #B3A092.
+- Create a 120 mm thick slab from the points (0,0), (6000,0), (6000,4000), (0,4000), tag "Floor".
+- Draw an outline through the points (0,0), (3000,0), (3000,2000), (0,2000) and make a face.   (the result reports face_created)
+- Insert the component "Office chair" that is already in the model at (1500, 800, 0), rotated 90 degrees.
+- Move the selected objects up 300 mm along the Z axis.
+- Rotate the selected object 45 degrees about its center.
+  -> To check: read bounds_mm in the result, or ask for a "top-view screenshot".
+
+MATERIALS & TAGS
+- Assign the tag "Walls" to the selected objects.
+- Change the material of the selected objects to "Tile 600x600" with color #D9D3C9.
+- Select one object that uses the material "Wall paint", then: change the color of that material to #F4F0EB for the whole model.
+  (Claude uses update_existing; an existing material is NOT recolored unless you ask for it clearly)
+
+FURNITURE & RENDERING
+- Insert a 2400 mm sofa tagged FN-01 against the north wall of the living room, facing south.
+  (types: sofa_track_arm, swivel_lounge_chair, round_glass_coffee_table, potted_tree_ficus, pillow; one tagged group each)
+- Put a round glass coffee table (900 mm) in front of it with magazines, and a 1.8 m ficus tagged DE-01 in the corner.
+- Use the material "FN-01 Fabric warm grey" for the sofa fabric and "Brushed steel" for the legs.
+- Export the model for rendering to D:/Render/Showroom with the cameras of all scenes.
+  (Showroom.obj in metres with textures, Showroom_cameras.json, Showroom_lights.json from the LT tags and
+   Showroom_blender.py; then run: blender -b -P "D:/Render/Showroom/Showroom_blender.py")
+- A full-height glass wall: in create_room, an opening with type "glass" (or a GL tag) from the floor to the ceiling.
+
+VIEWS, IMAGES & FILES
+- Take an iso / top / front screenshot so I can see it.   (your own view is restored after the capture)
+- Set the front view with parallel projection.
+- Export a 1920x1080 iso PNG to the Desktop, named perspective.png.     (missing folders are created)
+- Export the model to the Desktop as floor_plan.dwg.                     (some formats require SketchUp Pro)
+- Save the model.                                                         (careful: overwrites the current file)
+
+ADVANCED (Claude will use run_ruby - read the code carefully before you allow it)
+- Rename every component whose name contains "Chair" to "Seat".
+- List the faces with no material on tag "Walls".
+  -> The whole run_ruby snippet is one Undo step: if the result is wrong, say "undo the last step".
+
+FURNISH A ROOM WITHOUT BEING A DESIGNER (1.8)
+  - I am not an architect. My living room is 6 m by 4.5 m; the door is on the left wall near the corner, and the
+    right wall is all glass. Propose the furniture, explain your choices, and wait for my answer before building.
+  - Build that living room in the Japandi style and show me a picture from the door.
+  - Furnish the master bedroom (5 x 4.2 m, door at the left of the bottom wall, a 2.4 m window opposite) with a
+    1.8 m bed. Then tell me what you assumed.
+  - The wardrobe is too big: make it 1.8 m wide and move it to the wall next to the door.
+  - Furnish the bathroom 2.4 x 1.8 m, then list the passages that are under 600 mm.
+  - Give me the furniture list of the whole flat by room, with quantities.
+
+FURNITURE AS 2D SYMBOLS FOR A CAD PLAN (1.9)
+  - List the pieces of furniture you find in this model. Do not change anything.
+  - Export the furniture as plan symbols to D:/Export/furniture.dxf, cut at 1200 mm.
+  - Only the pieces inside the selected group, each selected group as one piece.
+  - Which pieces have no name? Show me where they are, I will name them.
+  - With AutoCAD MCP: insert D:/Export/furniture.dxf into the drawing as blocks, not exploded.

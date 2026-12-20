@@ -1,0 +1,35 @@
+Unified SketchUp MCP Server
+Copyright (c) 2026 Unified SketchUp MCP Contributors
+
+Built upon and inspired by the following open-source projects:
+
+1. sketchup-mcp by Khuong Doan (https://github.com/2ez4gcx/sketchup-mcp) — MIT License
+   Base Node.js MCP server, SU MCP Bridge, per-session token auth, interior
+   quantity takeoffs, model/design checks, create_room, furnish_room,
+   insert_furniture, create_scenes, export_for_render, plan_symbols,
+   screenshot view restoration, run_ruby (single Undo + rollback), and
+   install_sketchup_bridge.
+
+2. sketchup-mcp2 by Alexander Zinin (https://github.com/zinin/sketchup-mcp2) — MIT License
+   Modular Ruby geometry, boolean, edge-operation, woodworking joinery, and
+   world-frame helpers: create_component (cube/cylinder/cone/sphere),
+   boolean_operation, chamfer_edge, fillet_edge, create_mortise_tenon,
+   find_components, get_component_info, create_layer, get_version.
+
+3. sketchup-mcp by mhyrr (https://github.com/mhyrr/sketchup-mcp) — MIT License
+   Original ancestor project; compatibility aliases get_scene_info,
+   get_selected_components, eval_ruby.
+
+4. InteriorAgent by Kunal M. Gupta (https://github.com/KunalMGupta/interioragent)
+   Deterministic geometric lint concepts (floating/sunk detection, 3D overlap
+   checks, lighting density cap, and category ergonomic clearance rules)
+   re-implemented cleanly in Ruby for SketchUp inside audit_architecture.
+
+5. Roomsmith by Rumeasiyan (https://github.com/Rumeasiyan/roomsmith) — MIT License
+   Gated interior-design workflow (intake -> survey -> strategy -> build ->
+   critic -> report), must_appear retention verification, and 8-point critic
+   checklist adapted into skills/sketchup-interior-architect/SKILL.md and
+   audit_architecture.
+
+Note: Proprietary/closed-source third-party extensions (such as HuskyBIM) are
+NOT included in this repository.
