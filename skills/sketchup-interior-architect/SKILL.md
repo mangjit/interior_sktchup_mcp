@@ -27,11 +27,15 @@ Intake -> Survey -> Strategy -> Build (Pilot Room) -> Audit & Critic -> Full Bui
    - Prove the scale with arithmetic before placing furniture (e.g., bed `1820` + 2 nightstands `960` + walk clearances `1200` <= room width).
    - Respect functional clearances: wardrobes/cabinets `600 mm`, appliances/islands `900 mm`, doorways/passages `>= 900 mm`.
 
-4. **Build (Clean, Reversible, Tagged)**
+4. **Build (3-Stage Order: Massing -> Systems -> Details)**
+   - **Stage 1 — Massing & Spatial Continuity:** Build the structural shell, slabs, openings, stairs, voids, and courtyards first. Hide decor and verify with a section/cutaway + `audit_architecture` that floor connections, cantilevered support, and entry-to-room circulation actually work before adding trim or furniture.
+   - **Stage 2 — Modular Facade & Systems:** Define repeating facade bays, columns, windows, louvers, and partitions from **one shared axis list** (multiples of a base module `M`) instead of chaining manual offsets that drift. Check a far end bay against the first two bays to confirm alignment and vertical stacking across floors.
+   - **Stage 3 — Details, Joinery & Furnishing:** Add moldings, reveal depths, cabinet joinery, and furniture only after the shell passes audit. Reuse a single `ComponentDefinition` for repeated standard elements (windows, chairs, lights).
    - Wrap every build or major edit in a **single named Undo operation** and organize new work under a clearly named top-level group (e.g. `AI_Interior_Design_Package`) using standard tags (`EX-`, `WL-`, `PA-`, `FL-`, `DR-`, `WN-`, `ST-`, `JN-`, `SN-`, `FN-`, `LT-`, `DE-`, `RF-`).
    - Build **one pilot room or floor first** before scaling across the whole house.
    - For multi-floor slabs with staircases or double-height voids, construct **non-overlapping perimeter slab strips** around each cutout so openings are guaranteed truly hollow.
    - Separate perpendicular T-junction walls first, then place openings inside each clear segment with `>= 150-200 mm` pier clearance.
+   - For logos or signage, use extruded vector outlines (`add_3d_text` or clean vector faces) rather than stair-stepped pixel blocks, and verify readability up close.
 
 5. **Audit & Adversarial Critic (Mandatory Before Showing User)**
    - Always call **`audit_architecture`** with:
