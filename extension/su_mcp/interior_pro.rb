@@ -995,6 +995,129 @@ module KhuongDoan
           'checks' => checks,
         }
       end
+
+      # ------------------------------------------------------------------
+      # Group F: Local .skp Asset Library & Smart Placeholder Swapper
+      # ------------------------------------------------------------------
+      def self.list_local_assets(p)
+        dir = (p['dir'] || ENV['SKETCHUP_ASSETS_DIR'] || 'D:/SketchUpAssets').to_s
+        raise ArgumentError, "Asset folder not found: #{dir}" unless File.directory?(dir)
+        query = p['query'].to_s.strip
+        rx = query.empty? ? nil : Regexp.new(Regexp.escape(query), Regexp::IGNORECASE)
+        limit = (p['limit'] || 200).to_i.clamp(1, 1000)
+
+        root_norm = File.expand_path(dir).tr('\\', '/')
+        assets = []
+        Dir.glob(File.join(root_norm, '**', '*.skp'), File::FNM_CASEFOLD).sort.each do |fp|
+          rel = fp.sub(%r{\A#{Regexp.escape(root_norm)}/?}, '')
+          next if rx && !(rel =~ rx)
+          parts = rel.split('/')
+          category = parts.size > 1 ? parts[0] : 'General'
+          assets << {
+            'name' => utf8(File.basename(fp, '.*')),
+            'category' => utf8(category),
+            'relative_path' => utf8(rel),
+            'path' => utf8(fp),
+            'size_kb' => (File.size(fp) / 1024.0).round(1),
+          }
+          break if assets.size >= limit
+        end
+        {
+          'dir' => utf8(root_norm),
+          'count' => assets.size,
+          'assets' => assets,
+        }
+      end
+
+      def self.find_group_or_comp_by_name(ents, target_name)
+        ents.each do |e|
+          next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
+          return e if utf8(e.name).casecmp?(target_name)
+          if e.is_a?(Sketchup::Group)
+            found = find_group_or_comp_by_name(e.entities, target_name)
+            return found if found
+          end
+        end
+        nil
+      end
+
+      def self.replace_with_skp(p)
+        skp_path = File.expand_path(p['path'].to_s)
+        raise ArgumentError, "SKP file not found: #{skp_path}" unless File.exist?(skp_path) && File.extname(skp_path).casecmp?('.skp')
+
+        target = if p['id']
+                   find_by_any_id(p['id'], p['id_type'] || 'auto')
+                 elsif p['name'] && !p['name'].to_s.empty?
+                   find_group_or_comp_by_name(model.entities, p['name'].to_s)
+                 end
+        raise ArgumentError, "Target placeholder not found (id=#{p['id']}, name=#{p['name']})" unless target && (target.is_a?(Sketchup::Group) || target.is_a?(Sketchup::ComponentInstance))
+
+        with_op('replace_with_skp') do |m|
+          old_bb = target.bounds
+          raise ArgumentError, 'Target placeholder has empty bounds' if old_bb.empty?
+          old_cx = (old_bb.min.x + old_bb.max.x) * 0.5
+          old_cy = (old_bb.min.y + old_bb.max.y) * 0.5
+          old_min_z = old_bb.min.z
+          old_w = old_bb.width
+          old_d = old_bb.height
+          old_h = old_bb.depth
+          old_layer = target.layer
+          old_name = utf8(target.name)
+          parent_ents = target.parent.respond_to?(:entities) ? target.parent.entities : m.active_entities
+
+          defn = m.definitions.load(skp_path)
+          raise "Failed to load SKP definition from #{skp_path}" unless defn
+
+          inst = parent_ents.add_instance(defn, Geom::Transformation.new)
+          inst.name = (p['new_name'] && !p['new_name'].to_s.empty?) ? p['new_name'].to_s : old_name
+          inst.layer = p['tag'] ? KhuongDoan::SuMcp.get_tag(p['tag'], p['tag_style']) : old_layer
+
+          rot_deg = p['rotation_deg'].to_f
+          if rot_deg != 0.0
+            inst.transform!(Geom::Transformation.rotation(inst.bounds.center, Z_AXIS, rot_deg.degrees))
+          end
+
+          # Scale mode: none | fit_aspect (default) | fit_stretch | width | height
+          mode = (p['scale_mode'] || 'fit_aspect').to_s
+          nb = inst.bounds
+          scale_applied = [1.0, 1.0, 1.0]
+          unless mode == 'none' || nb.empty? || nb.width <= 0 || nb.height <= 0 || nb.depth <= 0
+            sx = old_w / nb.width
+            sy = old_d / nb.height
+            sz = old_h / nb.depth
+            case mode
+            when 'fit_stretch'
+              scale_applied = [sx, sy, sz]
+            when 'width'
+              s = [sx, sy].max
+              scale_applied = [s, s, s]
+            when 'height'
+              scale_applied = [sz, sz, sz]
+            else # fit_aspect: uniform scale fitting cleanly inside placeholder box
+              s = [sx, sy, sz].min
+              scale_applied = [s, s, s]
+            end
+            inst.transform!(Geom::Transformation.scaling(nb.min, *scale_applied))
+          end
+
+          # Snap centered XY and flush bottom Z onto exact placeholder seat!
+          nb2 = inst.bounds
+          new_cx = (nb2.min.x + nb2.max.x) * 0.5
+          new_cy = (nb2.min.y + nb2.max.y) * 0.5
+          dx = old_cx - new_cx
+          dy = old_cy - new_cy
+          dz = old_min_z - nb2.min.z
+          inst.transform!(Geom::Transformation.translation(Geom::Vector3d.new(dx, dy, dz)))
+
+          target.erase! if p['delete_placeholder'] != false
+          res = KhuongDoan::SuMcp.entity_summary(inst)
+          res['replaced_name'] = old_name
+          res['skp_path'] = utf8(skp_path)
+          res['scale_mode'] = mode
+          res['scale_applied'] = scale_applied.map { |v| v.round(4) }
+          res
+        end
+      end
     end
   end
 end

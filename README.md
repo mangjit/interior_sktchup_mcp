@@ -1,6 +1,6 @@
 # interior_sktchup_mcp
 
-A single, open-source **Model Context Protocol (MCP)** server for **SketchUp 2017–2027** combining **67 typed tools** across interior design, quantity takeoffs, precision modeling, woodworking joinery, PBR materials, HDRI/shadow lighting, camera composition, rendering export, and automated architectural logic auditing.
+A single, open-source **Model Context Protocol (MCP)** server for **SketchUp 2017–2027** combining **69 typed tools** across interior design, quantity takeoffs, precision modeling, woodworking joinery, local `.skp` asset swapping, PBR materials, HDRI/shadow lighting, camera composition, rendering export, and automated architectural logic auditing.
 
 - **Zero Python required** — runs on Node.js 18+ (`@modelcontextprotocol/sdk`).
 - **Local-only & token-secured** — binds strictly to `127.0.0.1:9876` with a per-session access token.
@@ -9,12 +9,12 @@ A single, open-source **Model Context Protocol (MCP)** server for **SketchUp 201
 
 ---
 
-## Tool Overview (67 Tools)
+## Tool Overview (69 Tools)
 
 | Category | Tools |
 |---|---|
 | **Architecture & Spatial Audit** | `audit_architecture`, `check_model`, `check_design`, `purge_unused`, `find_entity`, `make_component`, `attributes_manage` |
-| **Interior Design & Furnishing** | `create_room`, `furnish_room`, `insert_furniture` (23 pieces), `setup_tags`, `interior_takeoff`, `quantity_takeoff`, `plan_symbols` |
+| **Interior Design & Furnishing** | `create_room`, `furnish_room`, `insert_furniture` (23 pieces), `list_local_assets`, `replace_with_skp`, `setup_tags`, `interior_takeoff`, `quantity_takeoff`, `plan_symbols` |
 | **Modeling & Woodworking** | `create_component` (cube/cylinder/cone/sphere), `create_box`, `create_shape`, `create_lines`, `insert_component`, `boolean_operation`, `chamfer_edge`, `fillet_edge`, `create_mortise_tenon`, `transform_entities`, `make_group`, `delete_entities`, `add_3d_text`, `add_dimension` |
 | **Materials & PBR (SketchUp 2025–2027)** | `material_info`, `material_set_pbr`, `material_duplicate`, `material_texture_export`, `set_material`, `list_materials` |
 | **Camera, Lighting, Styles & Scenes** | `camera_get`, `camera_set`, `shadows_set`, `environment_set`, `style_manage`, `scene_manage`, `create_scenes`, `set_view`, `screenshot` |
@@ -65,7 +65,7 @@ Set `"SKETCHUP_MCP_RUN_RUBY": "false"` to disable both `run_ruby` and `eval_ruby
 cd mcpb
 node scripts/smoke-test.mjs
 ```
-Expected: `tools/list: 67 tools: ...`
+Expected: `tools/list: 69 tools: ...`
 
 ---
 

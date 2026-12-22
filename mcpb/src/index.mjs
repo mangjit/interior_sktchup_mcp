@@ -37,7 +37,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const READ_ONLY_CMDS = new Set(['ping', 'model_info', 'list_tags', 'list_components', 'list_materials',
   'selection_info', 'plan_tree', 'plan_geometry', 'quantity_takeoff', 'measure_tags', 'check_model', 'check_design',
   'screenshot', 'set_view', 'select_entities', 'find_components', 'get_component_info', 'get_version',
-  'get_scene_info', 'get_selected_components', 'material_info', 'camera_get', 'find_entity', 'audit_architecture']);
+  'get_scene_info', 'get_selected_components', 'material_info', 'camera_get', 'find_entity', 'audit_architecture', 'list_local_assets']);
 const NO_UNDO_CMDS = new Set(['undo', 'save_model', 'open_model', 'new_model', 'export_file', 'export_png', 'export_for_render']);
 
 function afterSendHint(cmd) {
@@ -2529,6 +2529,37 @@ server.registerTool('audit_architecture', {
   },
   annotations: { ...READ, title: 'Audit Architectural Logic' },
 }, async (args) => text(await call('audit_architecture', args)));
+
+server.registerTool('list_local_assets', {
+  description:
+    'Recursively list realistic .skp furniture, lighting, and decor assets from a local library folder ' +
+    '(defaults to SKETCHUP_ASSETS_DIR env var or D:/SketchUpAssets). Supports optional case-insensitive query filtering.',
+  inputSchema: {
+    dir: opt(Str).describe('Absolute folder path containing .skp asset files'),
+    query: opt(Str).describe('Optional keyword filter (e.g. "sofa", "bed", "chandelier")'),
+    limit: z.number().int().min(1).max(1000).default(200),
+  },
+  annotations: { ...READ, title: 'List Local SKP Assets' },
+}, async (args) => text(await call('list_local_assets', args)));
+
+server.registerTool('replace_with_skp', {
+  description:
+    'Replace an existing placeholder group or component (by id or name) with a realistic local .skp model. ' +
+    'Automatically centers XY, snaps bottom Z flush to the placeholder floor level, inherits its tag and name, ' +
+    'optionally rotates and scales (fit_aspect by default, preserving proportions), and runs in a single Undo step.',
+  inputSchema: {
+    path: Str.min(1).describe('Absolute path to the replacement .skp file'),
+    id: opt(Id).describe('Entity id or persistent_id of the placeholder to replace'),
+    name: opt(Str).describe('Exact name of the placeholder group/component (used if id is omitted)'),
+    id_type: z.enum(['auto', 'persistent', 'entity']).default('auto'),
+    new_name: opt(Str),
+    tag: opt(Str),
+    rotation_deg: z.number().default(0),
+    scale_mode: z.enum(['fit_aspect', 'fit_stretch', 'width', 'height', 'none']).default('fit_aspect'),
+    delete_placeholder: z.boolean().default(true),
+  },
+  annotations: { ...EDIT, title: 'Replace Placeholder with SKP' },
+}, async (args) => text(await call('replace_with_skp', withTagStyle(args))));
 
 // ---------------------------------------------------------------- startup
 async function main() {

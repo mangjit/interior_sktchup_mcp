@@ -337,10 +337,11 @@ module KhuongDoan
       camera_get camera_set shadows_set environment_set
       style_manage scene_manage tag_folder_manage
       find_entity make_component attributes_manage add_3d_text add_dimension audit_architecture
+      list_local_assets replace_with_skp
     ].freeze
 
     # Served while a deferred run_ruby is still running (its code may let SketchUp handle events): reading only.
-    WHILE_DEFERRED = %w[ping model_info list_tags list_components list_materials selection_info run_ruby eval_ruby get_version get_scene_info get_selected_components find_components get_component_info material_info camera_get find_entity audit_architecture].freeze
+    WHILE_DEFERRED = %w[ping model_info list_tags list_components list_materials selection_info run_ruby eval_ruby get_version get_scene_info get_selected_components find_components get_component_info material_info camera_get find_entity audit_architecture list_local_assets].freeze
 
     def self.dispatch(cmd, params)
       raise ArgumentError, "Unsupported command: #{cmd}. Available commands: #{COMMANDS.join(', ')}" unless COMMANDS.include?(cmd)
@@ -5013,6 +5014,8 @@ module KhuongDoan
     def self.cmd_add_3d_text(p);             interior!.add_3d_text(p);             end
     def self.cmd_add_dimension(p);           interior!.add_dimension(p);           end
     def self.cmd_audit_architecture(p);      interior!.audit_architecture(p);      end
+    def self.cmd_list_local_assets(p);       interior!.list_local_assets(p);       end
+    def self.cmd_replace_with_skp(p);        interior!.replace_with_skp(p);        end
 
     # ------------------------------------------------------------------
     # Menu
